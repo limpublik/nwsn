@@ -48,6 +48,8 @@ header p { margin-top: .5rem; font-size: 1.125rem; color: var(--soft); }
 .link:active { transform: translateY(1px); }
 .link-absen { background: var(--vest); }
 .link-absen:hover { background: var(--vest-press); }
+.link-monitor { background: var(--paper); }
+.link-monitor:hover { background: var(--sky); }
 .link-darurat { background: var(--sky); }
 .link-darurat:hover { background: var(--sky-press); }
 .back { align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; color: var(--soft); text-underline-offset: 4px; }
