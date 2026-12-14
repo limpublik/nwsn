@@ -3,7 +3,6 @@
 :root {
   --pine: #12352b;
   --pine-raised: #1d4a3d;
-  --pine-line: #3d6b5c;
   --paper: #f1f5f0;
   --soft: #b4cbc0;
   --vest: #d4f032;
@@ -34,6 +33,42 @@ h1, h2 { font-weight: 700; line-height: 1.1; letter-spacing: -.02em; overflow-wr
 svg { display: block; flex: none; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 3px solid var(--paper); outline-offset: 3px; }
+
+/* Beranda */
+.home { justify-content: center; gap: 2.5rem; }
+.home h1 { font-size: 3rem; }
+header p { margin-top: .5rem; font-size: 1.125rem; color: var(--soft); }
+.links { list-style: none; padding: 0; display: grid; gap: .875rem; }
+.link {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  min-height: 6rem; padding: 1.25rem 1.5rem; border-radius: var(--radius);
+  color: var(--pine); text-decoration: none; transition: background-color var(--dur);
+}
+.link b { display: block; font-size: 1.5rem; line-height: 1.25; }
+.link:active { transform: translateY(1px); }
+.link-absen { background: var(--vest); }
+.link-absen:hover { background: var(--vest-press); }
+.link-darurat { background: var(--sky); }
+.link-darurat:hover { background: var(--sky-press); }
+.back { align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; color: var(--soft); text-underline-offset: 4px; }
+.back:hover { color: var(--paper); }
+
+/* Nomor darurat */
+.judul { margin: 1.5rem 0; }
+.judul h1 { font-size: 2.25rem; }
+.nomor-list { list-style: none; padding: 0; border-radius: var(--radius); background: var(--paper); color: var(--pine); }
+.nomor-list li + li { border-top: 1px solid var(--sky-press); }
+.nomor-list a {
+  display: grid; grid-template-columns: 5rem minmax(0, 1fr) auto; align-items: center; gap: .75rem;
+  min-height: 5.5rem; padding: .875rem 1.25rem; border-radius: var(--radius);
+  color: inherit; text-decoration: none; transition: background-color var(--dur);
+}
+.nomor-list a:hover { background: var(--sky); }
+.nomor-list a:active { background: var(--sky-press); }
+.nomor-list a:focus-visible { outline-color: var(--pine); outline-offset: -4px; }
+.nomor { font-size: 2.25rem; font-weight: 700; line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.untuk { line-height: 1.35; color: var(--ink-soft); }
+.untuk b { display: block; font-size: 1.125rem; color: var(--pine); }
 
 /* Absen */
 .clock { margin: auto 0; padding: 1.5rem 0; }
