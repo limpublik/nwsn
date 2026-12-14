@@ -77,48 +77,51 @@ header p { margin-top: .5rem; font-size: 1.125rem; color: var(--soft); }
 .kelompok .nomor-list { margin-top: .875rem; }
 
 /* Absen */
-.clock { margin: auto 0; padding: 1.5rem 0; }
-.clock h1 { font-size: 1.5rem; }
-.clock time, .clock span { display: block; }
-.jam { margin-top: .75rem; font-size: 4.5rem; font-weight: 700; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
-.tanggal { margin-top: .5rem; font-size: 1.125rem; color: var(--soft); }
-.guards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .875rem; }
+.atas { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.atas time { text-align: right; line-height: 1.3; color: var(--soft); }
+.atas time span { display: block; }
+.atas .jam { font-size: 1.75rem; font-weight: 700; line-height: 1.1; color: var(--paper); font-variant-numeric: tabular-nums; }
+.absen h1 { margin: 1.75rem 0 1rem; font-size: 2rem; }
+.pesan { margin-bottom: 1rem; padding: 1rem 1.25rem; border: 2px solid var(--vest); border-radius: var(--radius); }
 button { font: inherit; cursor: pointer; border: 0; border-radius: var(--radius); -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 button:active { transform: translateY(1px); }
 button:disabled { cursor: not-allowed; opacity: .5; transform: none; }
+.guards { flex: 1; max-height: 36rem; display: grid; grid-template-rows: repeat(2, minmax(9rem, 1fr)); gap: .875rem; }
 .guard {
-  display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start;
-  min-height: 12rem; padding: 1.25rem; text-align: left; color: var(--pine);
+  position: relative; overflow: hidden; display: flex; align-items: center;
+  padding: 1.25rem 1.5rem; text-align: left; color: var(--pine);
   transition: background-color var(--dur);
 }
-.guard b { font-size: 2.25rem; line-height: 1.1; letter-spacing: -.02em; }
+.guard b { font-size: 3rem; line-height: 1; letter-spacing: -.02em; }
+.guard img { position: absolute; right: .5rem; bottom: 0; width: auto; height: 92%; max-width: 60%; object-fit: contain; object-position: right bottom; }
 .guard[data-nama="Awi"] { background: var(--vest); }
 .guard[data-nama="Iyan"] { background: var(--sky); }
 .guard[data-nama="Awi"]:hover:enabled { background: var(--vest-press); }
 .guard[data-nama="Iyan"]:hover:enabled { background: var(--sky-press); }
-.status { min-height: 5.5rem; margin-top: .875rem; padding: 1rem 1.25rem; border-radius: var(--radius); background: var(--pine-raised); }
-.status b { display: block; font-size: 1.125rem; }
-.status[data-state="ok"] { background: var(--paper); color: var(--pine); }
-.status[data-state="error"] { border: 2px solid var(--vest); }
 
-/* Konfirmasi */
-dialog {
-  width: calc(100% - 2.5rem); max-width: 25rem; margin: auto; padding: 1.5rem;
-  border: 0; border-radius: var(--radius); background: var(--paper); color: var(--pine);
+/* Lembar konfirmasi, muncul dari bawah supaya dekat jempol */
+.lembar {
+  width: 100%; max-width: 30rem; margin: auto auto 0; border: 0;
+  padding: 1.5rem 1.25rem max(1.5rem, env(safe-area-inset-bottom));
+  border-radius: 24px 24px 0 0; background: var(--paper); color: var(--pine);
 }
-dialog::backdrop { background: var(--scrim); }
-dialog h2 { font-size: 1.75rem; }
-dialog p { margin-top: .5rem; color: var(--ink-soft); }
-.actions { display: grid; gap: .625rem; margin-top: 1.5rem; }
+.lembar[open] { animation: naik 160ms ease-out; }
+@keyframes naik { from { transform: translateY(40%); } }
+.lembar::backdrop { background: var(--scrim); }
+.siapa { display: flex; align-items: center; gap: 1rem; min-height: 6rem; }
+.siapa > div { min-width: 0; }
+.siapa img { flex: none; width: 6rem; height: 6rem; border-radius: 50%; background: var(--sky); }
+.siapa h2 { font-size: 1.625rem; }
+.siapa p { margin-top: .375rem; line-height: 1.4; color: var(--ink-soft); }
+.lembar[data-state="ok"] .siapa img { background: var(--vest); }
+.actions { display: grid; gap: .625rem; margin-top: 1.25rem; }
 .actions button { min-height: 3.5rem; padding: .75rem 1rem; font-size: 1.125rem; font-weight: 700; }
+.actions .yes { min-height: 4.5rem; font-size: 1.375rem; }
 .yes { background: var(--pine); color: var(--paper); }
 .yes:hover { background: var(--pine-raised); }
+.yes[aria-disabled="true"] { background: var(--ink-soft); cursor: progress; }
 .no { background: var(--sky); color: var(--pine); }
 .no:hover { background: var(--sky-press); }
-dialog :focus-visible { outline-color: var(--pine); }
+.lembar :focus-visible { outline-color: var(--pine); }
 
-@media (max-height: 620px) {
-  .jam { font-size: 3.25rem; }
-  .guard { min-height: 9rem; }
-}
-@media (prefers-reduced-motion: reduce) { * { transition: none; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none; } .lembar[open] { animation: none; } }
