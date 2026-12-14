@@ -1,0 +1,83 @@
+/* Hallmark · v2.0.0 · genre: modern-minimal · theme: project (Pos Satpam Nawasena presentation) · shape: app screen · signature: clock above two shift buttons */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R5 V3 · weakest: V, palette kept from the existing presentation on purpose */
+:root {
+  --pine: #12352b;
+  --pine-raised: #1d4a3d;
+  --pine-line: #3d6b5c;
+  --paper: #f1f5f0;
+  --soft: #b4cbc0;
+  --vest: #d4f032;
+  --vest-press: #c0dc1f;
+  --sky: #dbe7e0;
+  --sky-press: #c3d5cb;
+  --ink-soft: #476056;
+  --scrim: rgb(6 20 16 / .72);
+  --font: "Avenir Next", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --radius: 14px;
+  --dur: 120ms;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; }
+html, body { overflow-x: clip; }
+body {
+  min-height: 100vh; min-height: 100dvh;
+  background: var(--pine); color: var(--paper);
+  font: 400 1rem/1.5 var(--font);
+  -webkit-text-size-adjust: 100%;
+}
+main {
+  width: 100%; max-width: 30rem; margin-inline: auto;
+  min-height: 100vh; min-height: 100dvh;
+  padding: max(1.5rem, env(safe-area-inset-top)) 1.25rem max(2rem, env(safe-area-inset-bottom));
+  display: flex; flex-direction: column;
+}
+h1, h2 { font-weight: 700; line-height: 1.1; letter-spacing: -.02em; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+svg { display: block; flex: none; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--paper); outline-offset: 3px; }
+
+/* Absen */
+.clock { margin: auto 0; padding: 1.5rem 0; }
+.clock h1 { font-size: 1.5rem; }
+.clock time, .clock span { display: block; }
+.jam { margin-top: .75rem; font-size: 4.5rem; font-weight: 700; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.tanggal { margin-top: .5rem; font-size: 1.125rem; color: var(--soft); }
+.guards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .875rem; }
+button { font: inherit; cursor: pointer; border: 0; border-radius: var(--radius); -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+button:active { transform: translateY(1px); }
+button:disabled { cursor: not-allowed; opacity: .5; transform: none; }
+.guard {
+  display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start;
+  min-height: 12rem; padding: 1.25rem; text-align: left; color: var(--pine);
+  transition: background-color var(--dur);
+}
+.guard b { font-size: 2.25rem; line-height: 1.1; letter-spacing: -.02em; }
+.guard[data-nama="Awi"] { background: var(--vest); }
+.guard[data-nama="Iyan"] { background: var(--sky); }
+.guard[data-nama="Awi"]:hover:enabled { background: var(--vest-press); }
+.guard[data-nama="Iyan"]:hover:enabled { background: var(--sky-press); }
+.status { min-height: 5.5rem; margin-top: .875rem; padding: 1rem 1.25rem; border-radius: var(--radius); background: var(--pine-raised); }
+.status b { display: block; font-size: 1.125rem; }
+.status[data-state="ok"] { background: var(--paper); color: var(--pine); }
+.status[data-state="error"] { border: 2px solid var(--vest); }
+
+/* Konfirmasi */
+dialog {
+  width: calc(100% - 2.5rem); max-width: 25rem; margin: auto; padding: 1.5rem;
+  border: 0; border-radius: var(--radius); background: var(--paper); color: var(--pine);
+}
+dialog::backdrop { background: var(--scrim); }
+dialog h2 { font-size: 1.75rem; }
+dialog p { margin-top: .5rem; color: var(--ink-soft); }
+.actions { display: grid; gap: .625rem; margin-top: 1.5rem; }
+.actions button { min-height: 3.5rem; padding: .75rem 1rem; font-size: 1.125rem; font-weight: 700; }
+.yes { background: var(--pine); color: var(--paper); }
+.yes:hover { background: var(--pine-raised); }
+.no { background: var(--sky); color: var(--pine); }
+.no:hover { background: var(--sky-press); }
+dialog :focus-visible { outline-color: var(--pine); }
+
+@media (max-height: 620px) {
+  .jam { font-size: 3.25rem; }
+  .guard { min-height: 9rem; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none; } }

@@ -1,0 +1,7 @@
+# Repo ini publik. Hanya file website yang boleh ikut;
+# nota, foto, jadwal, dan presentasi tetap di komputer saja.
+/*
+!/.gitignore
+!/docs/
+!/apps-script/
+.DS_Store
