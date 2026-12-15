@@ -5,3 +5,4 @@
 !/docs/
 !/apps-script/
 .DS_Store
+/apps-script/Code.gs
