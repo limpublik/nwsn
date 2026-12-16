@@ -9,3 +9,8 @@
 5. Tempel URL itu di `docs/config.js`, lalu commit dan push.
 
 Kalau `Code.gs` diubah lagi: **Deploy > Manage deployments > Edit > New version**, supaya URL tetap sama.
+
+## Notifikasi ke HP (ntfy)
+
+Setiap absen juga dikirim ke topik ntfy `nwsn-security-absen-951`. Pasang aplikasi **ntfy** (Android/iOS), lalu **Subscribe to topic** dengan nama itu.
+Saat pertama kali deploy versi ini, Google akan meminta izin tambahan ("connect to an external service"). Setujui supaya notifikasi bisa terkirim.

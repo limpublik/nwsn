@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12352b">
+<meta name="description" content="Rekap absen satpam Nawasena: absen terakhir, jumlah absen per satpam, dan absen per hari.">
+<meta name="robots" content="noindex">
+<title>Monitor Absensi Nawasena</title>
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+  <a class="back" href="../">Kembali</a>
+  <header class="judul">
+    <h1>Monitor Absensi</h1>
+    <p>Data dari Google Sheets, diperbarui beberapa menit sekali.</p>
+  </header>
+  <!-- Grafik yang dipublikasikan dari tab "Dashboard Absen" di sheet Absensi Satpam. -->
+  <section class="grafik" aria-labelledby="g-terakhir">
+    <h2 id="g-terakhir">Absen terakhir</h2>
+    <iframe title="Absen terakhir" style="height: 84px" loading="lazy"
+      src="https://docs.google.com/spreadsheets/d/e/2CAIWO3ekEteF2Eqf9izM0oA44DIoG-HpbBCdBt-I6PtCzC1Mrh4QGHWvSEZ-EqhZYBDj4Vwaj4HfapTstLg/gviz/chartiframe?autosize=true&amp;oid=712199132"></iframe>
+  </section>
+  <section class="grafik" aria-labelledby="g-satpam">
+    <h2 id="g-satpam">Per satpam</h2>
+    <iframe title="Absen per satpam: hari ini, bulan ini, dan absen terakhir" style="height: 112px" loading="lazy"
+      src="https://docs.google.com/spreadsheets/d/e/2CAIWO3ekEteF2Eqf9izM0oA44DIoG-HpbBCdBt-I6PtCzC1Mrh4QGHWvSEZ-EqhZYBDj4Vwaj4HfapTstLg/gviz/chartiframe?autosize=true&amp;oid=35033827"></iframe>
+  </section>
+  <section class="grafik" aria-labelledby="g-harian">
+    <h2 id="g-harian">Per hari</h2>
+    <iframe title="Absen per hari, 14 hari terakhir" style="height: 356px" loading="lazy"
+      src="https://docs.google.com/spreadsheets/d/e/2CAIWO3ekEteF2Eqf9izM0oA44DIoG-HpbBCdBt-I6PtCzC1Mrh4QGHWvSEZ-EqhZYBDj4Vwaj4HfapTstLg/gviz/chartiframe?autosize=true&amp;oid=1642424974"></iframe>
+  </section>
+</main>
+</body>
+</html>

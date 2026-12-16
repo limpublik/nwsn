@@ -78,6 +78,11 @@ header p { margin-top: .5rem; font-size: 1.125rem; color: var(--soft); }
 .kelompok p { margin-top: .25rem; color: var(--soft); }
 .kelompok .nomor-list { margin-top: .875rem; }
 
+/* Monitor absensi: grafik Google Sheets di atas panel terang */
+.grafik + .grafik { margin-top: 1.75rem; }
+.grafik h2 { font-size: 1.25rem; }
+.grafik iframe { display: block; width: 100%; margin-top: .625rem; padding: .5rem; border: 0; border-radius: var(--radius); background: var(--paper); }
+
 /* Absen */
 .atas { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .atas time { text-align: right; line-height: 1.3; color: var(--soft); }
